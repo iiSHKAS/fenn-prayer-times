@@ -1,0 +1,16 @@
+# Prayer times on Fenn's taskbar for any place on Earth (default: Al-Qassim, Saudi Arabia).
+id = "prayer-times"
+name = "Prayer Times"
+icon = "mosque"
+size = "wide"
+run = ["python", "main.py"]
+mode = "live"
+notch = false
+description = "Prayer times on the taskbar: any city or coordinates, 10 methods, Arabic and English, Windows notifications."
+author = "SHKAS"
+version = "0.8.0"
+
+[taskbar]
+popup_width = 476
+popup_height = 548
+preview_width = 360
