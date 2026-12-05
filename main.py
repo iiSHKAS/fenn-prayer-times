@@ -1,5 +1,5 @@
 """Prayer Times - a Fenn taskbar plugin. Works for any place on Earth;
-the default is Umm al-Qura for Buraydah, Al-Qassim."""
+the default is Umm al-Qura for Riyadh."""
 
 import threading
 import time
@@ -18,7 +18,7 @@ app = fenn.Plugin()
 SETTINGS_VERSION = 6
 
 DEFAULTS = {
-    "place": {"name": "Buraydah", "country": "Saudi Arabia", "lat": 26.3260, "lng": 43.9750, "tz": 3.0},
+    "place": {"name": "Riyadh", "country": "Saudi Arabia", "lat": 24.7136, "lng": 46.6753, "tz": 3.0},
     "method": prayer.DEFAULT_METHOD, "asr": 1, "highlat": "auto", "tune": {},
     "bar": "Countdown", "use24": False, "seconds": False, "ramadan_isha": False,
     "warn": True, "warn_min": 10,

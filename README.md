@@ -15,7 +15,7 @@ Prayer times on **Fenn's taskbar**. The bar shows the next prayer with a live co
 ## Features
 
 - **Detect my location in one tap.** The button uses Windows Location when it is on (GPS or Wi-Fi, nothing is sent by the plugin), and otherwise asks your internet connection for an approximate place. The result is matched with the built-in cities, with the calculation method that country follows.
-- **Default city Buraydah (Al-Qassim).** Or search by name, pick from a region, country, province, city list (80+ Saudi cities), or enter latitude and longitude.
+- **Default city Riyadh.** Or search by name, pick from a region, country, province, city list (80+ Saudi cities), or enter latitude and longitude.
 - **10 calculation methods**, including Umm al-Qura (the default), with Asr (Shafi'i or Hanafi), high-latitude rules and per-prayer minute adjustments.
 - **Arabic (right-to-left) and English** interface, switchable in the settings or following the system.
 - **Optional seconds** in the countdown, on the bar and in the widget.
@@ -91,7 +91,7 @@ Times are computed with NOAA solar equations and the angles of the chosen method
 
 إضافة مواقيت الصلاة على شريط مهام Fenn: اسم الصلاة القادمة وتحتها الوقت المتبقي، وبالنقر عليها تظهر مواقيت اليوم والتاريخ الهجري والإعدادات، وبالتمرير فوقها بطاقة سريعة.
 
-- المدينة الافتراضية بريدة (القصيم)، ويمكنك اختيار أي مدينة من القائمة (أكثر من 80 مدينة سعودية) أو إدخال الإحداثيات.
+- المدينة الافتراضية الرياض، ويمكنك اختيار أي مدينة من القائمة (أكثر من 80 مدينة سعودية) أو إدخال الإحداثيات.
 - 10 طرق حساب، أم القرى هي الافتراضية، مع المذهب في العصر وتعديل الدقائق لكل صلاة.
 - واجهة عربية أو إنجليزية، وخيار عرض الثواني.
 - تصميم نهاري ذهبي وليلي بنفسجي مع مشهد المسجد والشمس والقمر، وشريط يتحول للبرتقالي قبل الصلاة وإلى «حان الأذان» لخمس دقائق بعد دخولها، بثلاثة أنماط: عدّ تنازلي أو وقت أو مضغوط.
