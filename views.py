@@ -62,7 +62,7 @@ class Ctx:
         """(small caption above the next prayer, its colour)."""
         L = self.L
         if self.state == "now":
-            name = L.name(self.st["prev"][0])
+            name = L.name(*self.st["prev"])
             mins = int(self.st["since"].total_seconds() // 60)
             text = L.t("now_cap", name=name) if mins < 1 else L.t("began_cap", name=name, n=mins)
             return L.caps(text), self.color
@@ -78,7 +78,7 @@ class Ctx:
     def tooltip(self):
         key, when = self.st["nxt"]
         L = self.L
-        return L.tv("tip", name=L.name(key), time=self.time(when), x=self.left())
+        return L.tv("tip", name=L.name(key, when), time=self.time(when), x=self.left())
 
 
 # --- taskbar item, panel and hover card: see panels.py ---------------------------

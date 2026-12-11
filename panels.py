@@ -162,7 +162,7 @@ def hero(c, ctx, th, W, seconds):
     # prayer names
     for key, f, dt in ticks:
         x, y = arc_at(f)
-        name = L.name(key)
+        name = L.name(key, dt)
         w = ui.text_width(name, 11, True) * 1.04 + 18
         ends = f in (0.0, 1.0)
         near = math.hypot(x - ox, y - oy) < 70           # the sun or moon sits right there: put the name on the other side
@@ -177,7 +177,7 @@ def hero(c, ctx, th, W, seconds):
     caption, ccolor = _caption(ctx, th)
     key, when = st["nxt"]
     v.text(20, 24, caption, size=10, color=ccolor, bold=True)
-    name = L.name(key)
+    name = L.name(key, when)
     v.text(20, 56, name, size=38 if not L.rtl else 34, color="#FFFFFF", bold=True)
     v.text(20, 90, ctx.time(when), size=15, color=th.sub, bold=True)
 
@@ -217,7 +217,7 @@ def cards(c, ctx, th, W, y0):
             ink, ink2 = th.dim if passed else th.txt2, th.card_ink_done if passed else th.card_ink
             icon_col = ink
         icons.draw(c, key, cx, y0 + 25, 22, icon_col)
-        c.text(cx, y0 + 58, L.name(key), size=12.5, color=ink, anchor="center", bold=True)
+        c.text(cx, y0 + 58, L.name(key, t), size=12.5, color=ink, anchor="center", bold=True)
         _time(c, L, ctx, t, cx, y0 + 77, ink2, small=ink if not nxt else th.ink)
         if nxt:
             badge = L.caps(L.t("next_badge"))
@@ -318,7 +318,7 @@ def preview_view(ctx, width, seconds=False):
     caption, ccolor = _caption(ctx, th)
     key, when = st["nxt"]
     v.text(14, 17, caption, size=9.5, color=ccolor, bold=True)
-    v.text(14, 42, L.name(key), size=30 if not L.rtl else 27, color="#FFFFFF", bold=True)
+    v.text(14, 42, L.name(key, when), size=30 if not L.rtl else 27, color="#FFFFFF", bold=True)
     c.glyph(v.X(14 + 6.5), v.Y(69), "clock", 13, th.accent)
     v.text(30, 69, ctx.time(when), size=14, color="#FFFFFF", bold=True)
 
@@ -332,10 +332,10 @@ def preview_view(ctx, width, seconds=False):
     # time left and the progress to the next prayer
     y = hh + 10
     left = ctx.left(seconds)
-    prev = L.name(st["prev"][0])
+    prev = L.name(*st["prev"])
     arrow = "←" if L.rtl else "→"
     c.text(4, y + 9, L.t("in", x=left), size=15, color=th.txt, bold=True)
-    c.text(W - 4, y + 9, f"{prev} {arrow} {L.name(key)}", size=11, color=th.dim, anchor="end", bold=True)
+    c.text(W - 4, y + 9, f"{prev} {arrow} {L.name(key, when)}", size=11, color=th.dim, anchor="end", bold=True)
     c.rect(4, y + 25, W - 8, 5, fill=th.dots_off, radius=2.5)
     p = st["progress"] if ctx.state != "now" else 1.0
     if p > 0.01:
@@ -356,11 +356,11 @@ def preview_view(ctx, width, seconds=False):
         passed = t <= now
         if k == next_key:
             scene.gradient_rect(V(c, 1.0, x, y), 0, 0, cw, 52, th.stops(), radius=12, step=6)
-            c.text(cx, y + 18, L.name(k), size=11, color=th.ink, anchor="center", bold=True)
+            c.text(cx, y + 18, L.name(k, t), size=11, color=th.ink, anchor="center", bold=True)
             c.text(cx, y + 34, ctx.time(t, False), size=14, color=th.ink, anchor="center", bold=True)
         elif passed:
             c.rect(x, y, cw, 52, fill=th.card_done, radius=12)
-            name = L.name(k)
+            name = L.name(k, t)
             w = ui.text_width(name, 11, True) + 17
             sx = cx - w / 2
             bx, by = sx + 6.5, y + 18       # the same green badge as on the panel's cards, smaller
@@ -370,7 +370,7 @@ def preview_view(ctx, width, seconds=False):
             c.text(cx, y + 34, ctx.time(t, False), size=14, color=th.txt3, anchor="center", bold=True)
         else:
             c.rect(x, y, cw, 52, fill=th.card, radius=12, stroke=th.card_line_done)
-            c.text(cx, y + 18, L.name(k), size=11, color=th.txt2, anchor="center", bold=True)
+            c.text(cx, y + 18, L.name(k, t), size=11, color=th.txt2, anchor="center", bold=True)
             c.text(cx, y + 34, ctx.time(t, False), size=14, color=th.card_ink, anchor="center", bold=True)
     return c.node()
 
@@ -393,7 +393,7 @@ def bar_view(ctx):
     else:
         key, when = st["nxt"]
         progress = st["progress"]
-    name = L.name(key)
+    name = L.name(key, when)
     clock = ctx.time(when)
     count = ctx.left(ctx.cfg["seconds"])
     if now_state:

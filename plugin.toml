@@ -8,7 +8,7 @@ mode = "live"
 notch = false
 description = "Prayer times on the taskbar: any city or coordinates, 10 methods, Arabic and English, Windows notifications."
 author = "SHKAS"
-version = "0.8.0"
+version = "0.8.1"
 
 [taskbar]
 popup_width = 476

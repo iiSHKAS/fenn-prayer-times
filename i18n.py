@@ -51,6 +51,7 @@ def fix(text):
 S = {
     # prayers
     "fajr": ("Fajr", "الفجر"), "sunrise": ("Sunrise", "الشروق"), "dhuhr": ("Dhuhr", "الظهر"),
+    "jumuah": ("Jumu'ah", "الجمعة"),
     "asr": ("Asr", "العصر"), "maghrib": ("Maghrib", "المغرب"), "isha": ("Isha", "العشاء"),
     # main view
     "title": ("Prayer Times", "مواقيت الصلاة"),
@@ -191,8 +192,9 @@ class Lang:
     def caps(self, text):
         return text if self.rtl else text.upper()
 
-    def name(self, key):
-        return self.t(key)
+    def name(self, key, when=None):
+        """Name of a prayer; give `when` so that Friday's Dhuhr is called Jumu'ah."""
+        return self.t(texts.name_key(key, when))
 
     # numbers, times, dates
     def time(self, dt, use24=False, suffix=True):

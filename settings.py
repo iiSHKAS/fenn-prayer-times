@@ -603,7 +603,7 @@ def display_tab(ctx, s, k):
     key, when = st["nxt"]
     # the picture changes once a minute, not every second, so the panel is not redrawn each second
     mins = -(-int(st["remaining"].total_seconds()) // 60)
-    name, clock, count = L.name(key), ctx.time(when), L.remaining(timedelta(minutes=mins), cfg["seconds"])
+    name, clock, count = L.name(key, when), ctx.time(when), L.remaining(timedelta(minutes=mins), cfg["seconds"])
     c = k.canvas(76)
     c.rect(0.5, 0.5, k.W - 1, 75, fill="#1C1D24" if pal.dark else "#E8E9EF", radius=16, stroke=k.rim)
     probe = ui.Canvas(10, 10)

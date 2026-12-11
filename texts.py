@@ -10,9 +10,9 @@ LANGUAGES = ("en", "ar")          # languages with texts; anything else falls ba
 _ARABIC_PRIMARY_LANGID = 0x01
 
 _NAMES = {
-    "en": {"fajr": "Fajr", "sunrise": "Sunrise", "dhuhr": "Dhuhr", "asr": "Asr",
+    "en": {"fajr": "Fajr", "sunrise": "Sunrise", "dhuhr": "Dhuhr", "jumuah": "Jumu'ah", "asr": "Asr",
            "maghrib": "Maghrib", "isha": "Isha"},
-    "ar": {"fajr": "الفجر", "sunrise": "الشروق", "dhuhr": "الظهر", "asr": "العصر",
+    "ar": {"fajr": "الفجر", "sunrise": "الشروق", "dhuhr": "الظهر", "jumuah": "الجمعة", "asr": "العصر",
            "maghrib": "المغرب", "isha": "العشاء"},
 }
 
@@ -36,8 +36,15 @@ def resolve(choice):
     return lang if lang in LANGUAGES else "en"
 
 
-def prayer_name(lang, key):
-    return _NAMES[lang][key]
+def name_key(key, when=None):
+    """Friday's Dhuhr is the Jumu'ah prayer."""
+    if key == "dhuhr" and when is not None and when.weekday() == 4:
+        return "jumuah"
+    return key
+
+
+def prayer_name(lang, key, when=None):
+    return _NAMES[lang][name_key(key, when)]
 
 
 def _minutes_ar(n):
@@ -68,7 +75,7 @@ def _body(*parts):
 
 def before(lang, key, minutes, when, use24, place, arabic_place=""):
     """(title, body) of the reminder sent `minutes` before a prayer."""
-    name, clock, where = prayer_name(lang, key), _clock(when, use24, lang), _place(lang, place, arabic_place)
+    name, clock, where = prayer_name(lang, key, when), _clock(when, use24, lang), _place(lang, place, arabic_place)
     if lang == "ar":
         return f"{name} بعد {_minutes_ar(minutes)}", _body("استعد للصلاة", clock, where)
     return f"{name} in {minutes} min", _body("Get ready for prayer", clock, where)
@@ -76,7 +83,7 @@ def before(lang, key, minutes, when, use24, place, arabic_place=""):
 
 def at(lang, key, when, use24, place, arabic_place=""):
     """(title, body) of the notice sent when a prayer begins."""
-    name, clock, where = prayer_name(lang, key), _clock(when, use24, lang), _place(lang, place, arabic_place)
+    name, clock, where = prayer_name(lang, key, when), _clock(when, use24, lang), _place(lang, place, arabic_place)
     if lang == "ar":
         return f"حان وقت صلاة {name}", _body(clock, where)
     return f"It's time for {name}", _body(clock, where)
